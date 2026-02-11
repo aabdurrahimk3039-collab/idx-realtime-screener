@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IDX REALTIME SCREENER PRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+      padding: 20px;
+    }
+    h2 { text-align: center; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th { background: #1e293b; }
+    tr:nth-child(even) { background: #1e293b; }
+    .green { color: #22c55e; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h2>📈 IDX REAL-TIME OPENING SCREENER</h2>
+<p style="text-align:center">Auto update every 5 seconds</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Stock</th>
+      <th>Last Price</th>
+      <th>Gap %</th>
+      <th>Volume</th>
+    </tr>
+  </thead>
+  <tbody id="data"></tbody>
+</table>
+
+<script>
+  const socket = io();
+  socket.on("update", (stocks) => {
+    const tbody = document.getElementById("data");
+    tbody.innerHTML = "";
+    stocks.forEach((s, index) => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${s.ticker}</td>
+          <td>${s.last}</td>
+          <td class="green">${s.gap}%</td>
+          <td>${s.volume}</td>
+        </tr>
+      `;
+    });
+  });
+</script>
+
+</body>
+</html>
